@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Pesan minta maaf</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background: linear-gradient(45deg,#ffd1dc,#c1f0f6);
+overflow:hidden;
+}
+
+/* animasi masuk */
+.fade{
+animation: fade 1s;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.8);}
+to{opacity:1; transform:scale(1);}
+}
+
+/* tombol */
+
+button{
+
+padding:15px 30px;
+font-size:18px;
+border:none;
+border-radius:10px;
+margin:10px;
+cursor:pointer;
+transition:0.3s;
+
+}
+
+.hijau{
+
+background: #4CAF50;
+color:white;
+
+}
+
+.merah{
+
+background: #f44336;
+color:white;
+
+}
+
+.abu{
+
+background: grey;
+color:white;
+
+}
+
+/* animasi goyang */
+
+.goyang{
+
+animation: goyang 0.5s infinite;
+
+}
+
+@keyframes goyang{
+
+0%{transform:rotate(-3deg);}
+50%{transform:rotate(3deg);}
+100%{transform:rotate(-3deg);}
+
+}
+
+</style>
+
+</head>
+<body class="fade">
+
+
+<div id="halaman1">
+
+<h2 class="goyang">masih marah kau sama ku?</h2>
+
+<button class="hijau" onclick="tidak()">Tidak</button>
+
+<button class="merah" onclick="iya()">Iya</button>
+
+</div>
+
+
+
+<div id="halaman2" style="display:none;">
+
+<h2>
+
+makasih ya kalau udh gak marah kau
+
+</h2>
+
+<button class="abu" onclick="keluar()">OK</button>
+
+</div>
+
+
+
+<div id="halaman3" style="display:none;">
+
+<h2>
+
+minta maaf aku sama mu ya
+
+</h2>
+
+
+<p>kau mau gak maafin aku?</p>
+
+
+<button id="tidakBtn" class="merah" onclick="tidakTerus()">Tidak</button>
+
+<button id="maafinBtn" class="hijau" onclick="maafin()">Mau</button>
+
+
+</div>
+
+
+
+<div id="halaman4" style="display:none;">
+
+<h2>makasih ya udah maafin aku</h2>
+
+<h3>aku janji gak ngulanginya lagi</h3>
+
+
+<img src="https://media.tenor.com/9hY6hG7TqQAAAAAC/cat-begging.gif" width="200">
+
+
+<br><br>
+
+<div class="goyang">🐱</div>
+
+<div class="goyang">🐱</div>
+
+<div class="goyang">🐱</div>
+
+
+</div>
+
+
+
+<script>
+
+let hitung = 0;
+
+
+function tidak(){
+
+document.getElementById("halaman1").style.display="none";
+
+document.getElementById("halaman2").style.display="block";
+
+}
+
+
+function iya(){
+
+document.getElementById("halaman1").style.display="none";
+
+document.getElementById("halaman3").style.display="block";
+
+}
+
+
+
+function keluar(){
+
+history.back();
+
+}
+
+
+
+function tidakTerus(){
+
+hitung++;
+
+let tidakBtn=document.getElementById("tidakBtn");
+
+let maafinBtn=document.getElementById("maafinBtn");
+
+
+if(hitung==1){
+
+document.querySelector("#halaman3 h2").innerHTML+="<br><br>yakin gak mau maafin aku?";
+
+maafinBtn.style.transform="scale(1.5)";
+
+tidakBtn.style.transform="scale(0.7)";
+
+}
+
+else if(hitung==2){
+
+tidakBtn.style.display="none";
+
+maafinBtn.style.transform="scale(2)";
+
+}
+
+}
+
+
+
+function maafin(){
+
+document.getElementById("halaman3").style.display="none";
+
+document.getElementById("halaman4").style.display="block";
+
+}
+
+
+</script>
+
+
+
+</body>
+</html>
